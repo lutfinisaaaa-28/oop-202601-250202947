@@ -28,3 +28,7 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 ## Asumsi lain
 
 Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.
+
+## Rumus denda progresif (minggu 5)
+- Keputusan: Denda progresif saya buat sederhana. Tujuh hari pertama dihitung sama seperti DendaFlat, lalu mulai hari ke-8 dendanya per hari dikali 1,5.
+- Alasan: Kalau terlambatnya sebentar, dendanya sama seperti biasa. Kalau terlambatnya sudah lama, dendanya menjadi lebih berat supaya peminjam tidak terlambat berlama-lama. Rumus ini juga mudah saya pahami dan tetap memenuhi syarat tes: 0 hari menghasilkan 0, tidak pernah lebih murah dari flat, dan tidak pernah turun saat hari bertambah.
