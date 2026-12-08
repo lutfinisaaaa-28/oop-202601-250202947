@@ -1,0 +1,88 @@
+classDiagram
+    direction TB
+
+    namespace kontrak {
+        class DapatDipinjam {
+            <<interface>>
+            +bisaDipinjam() boolean
+        }
+        class AturanDenda {
+            <<interface>>
+            +hitung(aset Aset, hariTerlambat int) long
+        }
+    }
+
+    namespace model {
+        class Aset {
+            <<abstract>>
+            -kode String
+            -nama String
+            -status StatusAset
+            -kondisi Kondisi
+            +bisaDipinjam() boolean
+            +getJenis() JenisAset
+            +hitungDenda(hariTerlambat int) long
+        }
+        class Ruang {
+            -kapasitas int
+        }
+        class Laptop {
+            -spesifikasi String
+            -nomorInventaris String
+        }
+        class AlatLab {
+            -laboratorium String
+            -tingkatRisiko TingkatRisiko
+        }
+        class Peminjam {
+            <<record>>
+            +id String
+            +nama String
+        }
+        class Peminjaman {
+            -id String
+            -mulai LocalDateTime
+            -selesai LocalDateTime
+            -status StatusPeminjaman
+            +ubahStatus(baru StatusPeminjaman) void
+        }
+    }
+
+    namespace denda {
+        class DendaFlat {
+            +hitung(aset Aset, hariTerlambat int) long
+        }
+        class DendaProgresif {
+            +hitung(aset Aset, hariTerlambat int) long
+        }
+    }
+
+    namespace katalog {
+        class KatalogAset {
+            -daftar List~Aset~
+            +tambah(aset Aset) void
+            +cari(kata String) List~Aset~
+            +cari(kata String, jenis JenisAset) List~Aset~
+        }
+    }
+
+    namespace jadwal {
+        class JadwalPeminjaman {
+            -daftar List~Peminjaman~
+            -kuotaLaptop int
+            +bentrok(baru Peminjaman) boolean
+            +ajukan(baru Peminjaman) void
+        }
+    }
+
+    DapatDipinjam <|.. Aset
+    Aset <|-- Ruang
+    Aset <|-- Laptop
+    Aset <|-- AlatLab
+    AturanDenda <|.. DendaFlat
+    AturanDenda <|.. DendaProgresif
+
+    KatalogAset o-- "0..*" Aset
+    JadwalPeminjaman o-- "0..*" Peminjaman
+    Peminjaman --> "1" Peminjam
+    Peminjaman --> "1" Aset

@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant P as :Peminjam
+    participant M as :Peminjaman
+    participant J as :JadwalPeminjaman
+
+    P->>M: new Peminjaman(...)
+    P->>J: ajukan(baru)
+    J->>J: bentrok(baru)
+    J->>M: baca aset, mulai, selesai
+
+    alt bentrok
+        J-->>P: throw PeminjamanBentrokException
+    else tidak bentrok
+        J->>J: daftar.add(baru)
+        J-->>P: selesai (status DIAJUKAN)
+    end
