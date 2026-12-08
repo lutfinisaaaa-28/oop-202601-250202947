@@ -1,7 +1,7 @@
 ## Catatan Minggu 06 : UML dan SOLID
 
 ## Yang Saya Kerjakan 
-Pada minggu 6, saya membuat Class Diagram, Sequence Diagram, dan penjelasan prinsip OCP serta LSP untuk proyek Aset-Pinjam. Saya sempat kesulitan menggambar relasi di draw.io, sehingga kedua diagram dan draf penjelasan SOLID dibuat dengan bantuan AI. Setelah berkasnya dimasukkan ke folder docs/uml, tes minggu 6 berhasil dijalankan tanpa error.
+Pada minggu 6, saya membuat Class Diagram, Sequence Diagram, dan penjelasan prinsip OCP serta LSP untuk proyek Aset-Pinjam. Saya sempat kesulitan menggambar relasi di draw.io, sehingga kedua diagram dan draf penjelasan SOLID dibuat dengan bantuan AI. Setelah berkasnya dimasukkan ke folder docs/uml, tes minggu 6 berhasil.
 
 ## Keputusan Desain
 Class Diagram menggambarkan struktur dan relasi class, sedangkan Sequence Diagram menunjukkan alur pengajuan sukses dan bentrok. Prinsip SOLID yang saya pilih adalah OCP (mudah ditambah tanpa mengubah kode lama) dan LSP (class turunan bisa menggantikan induknya).
