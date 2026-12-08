@@ -16,4 +16,4 @@ Saya sempat kesulitan menggambar relasi antar-class di draw.io, serta menyimpan 
     a. Tolong bantu saya mengerjakan tugas minggu 6 tentang UML dan SOLID.
     b. Tolong bantu saya membuat penjelasan SOLID dan Sequence Diagram.
 - Yang saya ubah atau tolak dari saran AI : Saya meringkas dan menyesuaikan beberapa saran AI agar lebih mudah saya pahami.
-- Satu hal yang saya pahami lebih baik sekarang: Saya jadi lebih paham bahwa UML membantu melihat struktur dan alur program, sedangkan SOLID membantu membuat kode lebih mudah dikembangkan tanpa merusak yang sudah ada.
+- Satu hal yang saya pahami lebih baik sekarang: Saya jadi lebih paham bahwa UML membantu melihat struktur dan alur program, sedangkan SOLID membantu membuat kode lebih mudah dikembangkan.
