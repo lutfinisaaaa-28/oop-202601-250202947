@@ -20,14 +20,16 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 
 ## A-01: batas waktu bentrok
 - Pertanyaan: 09:00-11:00 dan 11:00-13:00 pada aset yang sama bentrok atau tidak?
-- Keputusan: (isi)
-- Alasan: (isi)
-- Dampak ke kode: (isi)
-- Tes yang membuktikan: (isi)
+- Keputusan: Tidak bentrok. Peminjaman yang selesai tepat saat peminjaman lain mulai pada aset yang sama masih boleh.
+- Alasan: Peminjaman yang berurutan itu wajar, misalnya satu kelompok selesai jam 11 lalu kelompok berikutnya langsung memakai ruangan jam 11. Kalau dianggap bentrok, jam tersebut terbuang sia-sia.
+- Dampak ke kode: JadwalPeminjaman.bentrok memakai perbandingan isBefore (kurang dari), bukan kurang dari atau sama dengan.
+- Tes yang membuktikan: BatasBentrokTest (selesaiSamaDenganMulaiTidakBentrok dan tumpangTindihSatuMenitMasihBentrok)
 
 ## Asumsi lain
 
-Tambahkan di sini keputusan lain yang Anda ambil: rumus denda progresif, perubahan skema database, format error API, dan seterusnya.
+## Struktur data minggu-07
+- Keputusan: Peminjaman disimpan dalam satu List. Map hanya dibuat sementara saat perAset dipanggil.
+- Alasan: Datanya masih sedikit dan urutan masuk perlu dipertahankan, jadi List cukup sederhana. Kalau disimpan langsung dalam Map per aset, kodenya jadi lebih rumit padahal bentrok, hapus, dan urut mulai tetap perlu melihat semua peminjaman.
 
 ## Rumus denda progresif (minggu 5)
 - Keputusan: Denda progresif saya buat sederhana. Tujuh hari pertama dihitung sama seperti DendaFlat, lalu mulai hari ke-8 dendanya per hari dikali 1,5.
