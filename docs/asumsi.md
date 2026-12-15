@@ -34,3 +34,14 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 ## Rumus denda progresif (minggu 5)
 - Keputusan: Denda progresif saya buat sederhana. Tujuh hari pertama dihitung sama seperti DendaFlat, lalu mulai hari ke-8 dendanya per hari dikali 1,5.
 - Alasan: Kalau terlambatnya sebentar, dendanya sama seperti biasa. Kalau terlambatnya sudah lama, dendanya menjadi lebih berat supaya peminjam tidak terlambat berlama-lama. Rumus ini juga mudah saya pahami dan tetap memenuhi syarat tes: 0 hari menghasilkan 0, tidak pernah lebih murah dari flat, dan tidak pernah turun saat hari bertambah.
+
+## Kuota laptop dan status DIAJUKAN (minggu 9)
+- Keputusan: Peminjaman berstatus DIAJUKAN tidak dihitung dalam kuota laptop. Kuota hanya dihitung dari peminjaman berstatus DISETUJUI atau DIPINJAM.
+- Alasan: Peminjaman yang baru diajukan belum tentu disetujui, jadi belum pantas mengurangi jatah peminjam. Aturan ini juga sesuai dengan soal.
+- Tes yang membuktikan: KeputusanMinggu9Test (peminjamanDiajukanTidakDihitungDalamKuota).
+
+## Peminjaman ditolak atau dibatalkan dan jadwal (minggu 9)
+- Keputusan: Peminjaman berstatus DITOLAK atau DIBATALKAN tidak lagi menempati jadwal, sehingga tidak dianggap bentrok.
+- Alasan: Peminjaman yang ditolak atau dibatalkan tidak jadi dipakai, jadi waktunya masih bisa diajukan oleh peminjam lain.
+- Dampak ke kode: JadwalPeminjaman.bentrok (kode minggu 7) melewati peminjaman berstatus DITOLAK atau DIBATALKAN.
+- Tes yang membuktikan: KeputusanMinggu9Test (peminjamanDitolakTidakMenempatiJadwal dan peminjamanDibatalkanTidakMenempatiJadwal).

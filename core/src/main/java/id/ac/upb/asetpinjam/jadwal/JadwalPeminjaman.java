@@ -6,7 +6,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import id.ac.upb.asetpinjam.exception.KuotaHabisException;
+import id.ac.upb.asetpinjam.exception.PeminjamanBentrokException;
+import id.ac.upb.asetpinjam.model.JenisAset;
 import id.ac.upb.asetpinjam.model.Peminjaman;
+import id.ac.upb.asetpinjam.model.StatusPeminjaman;
 
 /**
  * Jadwal peminjaman di memori.
@@ -42,6 +46,10 @@ public class JadwalPeminjaman {
      */
     public boolean bentrok(Peminjaman baru) {
         for (Peminjaman p : daftar) {
+            if (p.getStatus() == StatusPeminjaman.DITOLAK
+                    || p.getStatus() == StatusPeminjaman.DIBATALKAN) {
+                continue;
+            }
             boolean asetSama = p.getAset().getKode().equals(baru.getAset().getKode());
             boolean tumpangTindih = baru.getMulai().isBefore(p.getSelesai())
                     && p.getMulai().isBefore(baru.getSelesai());
@@ -79,6 +87,21 @@ public class JadwalPeminjaman {
      * aktif (status DISETUJUI atau DIPINJAM) dan mengajukan laptop lagi: KuotaHabisException.
      */
     public void ajukan(Peminjaman baru) {
-        throw new UnsupportedOperationException("TODO minggu 9: ajukan");
+                if (bentrok(baru)) {
+            throw new PeminjamanBentrokException(baru.getAset().getKode());
+        }
+        if (baru.getAset().getJenis() == JenisAset.LAPTOP) {
+            String idPeminjam = baru.getPeminjam().id();
+            long aktif = daftar.stream()
+                    .filter(p -> p.getPeminjam().id().equals(idPeminjam))
+                    .filter(p -> p.getAset().getJenis() == JenisAset.LAPTOP)
+                    .filter(p -> p.getStatus() == StatusPeminjaman.DISETUJUI
+                            || p.getStatus() == StatusPeminjaman.DIPINJAM)
+                    .count();
+            if (aktif >= kuotaLaptop) {
+                throw new KuotaHabisException(idPeminjam, kuotaLaptop);
+            }
+        }
+        daftar.add(baru);
     }
 }

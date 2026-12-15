@@ -17,4 +17,4 @@ Kendala saya adalah bingung baris throw mana yang harus diganti, dan lupa menamb
     b. Bagian mana yang diganti di JadwalPeminjaman.java (bentrok, semuaUrutMulai, perAset, hapus)
     c. Bantu aku membuat BatasBentrokTest dan mencatat keputusan batas waktu di asumsi.md.
 - Yang saya ubah atau tolak dari saran AI : Saya mengikuti sebagian besar saran AI, lalu menyesuaikannya dengan kode dan struktur proyek saya, misalnya letak baris yang diganti dan import yang perlu ditambahkan. Keputusan batas waktu saya cocokkan dengan tes buatan saya sendiri.
-- atu hal yang saya pahami lebih baik sekarang: Saya lebih paham cara mengecek bentrok: dua rentang waktu bentrok kalau mulai baru lebih awal dari selesai lama dan mulai lama lebih awal dari selesai baru, sehingga yang selesai tepat saat yang lain mulai tidak dianggap bentrok.
+- Satu hal yang saya pahami lebih baik sekarang: Saya lebih paham cara mengecek bentrok: dua rentang waktu bentrok kalau mulai baru lebih awal dari selesai lama dan mulai lama lebih awal dari selesai baru, sehingga yang selesai tepat saat yang lain mulai tidak dianggap bentrok.
