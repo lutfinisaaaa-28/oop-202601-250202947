@@ -7,7 +7,8 @@ Minggu ini saya menerapkan pola Factory dan Strategy pada proyek Aset-Pinjam ser
 AsetFactory menjadi satu pintu untuk membuat aset, sehingga pemanggil cukup memberi jenis dan atribut tanpa perlu tahu class konkretnya. LayananDenda tidak membuat aturan denda sendiri, tetapi menerimanya dari luar (DendaFlat atau DendaProgresif), sehingga aturan bisa diganti tanpa mengubah LayananDenda.
 
 ## 3. Hasil
-Semua tes lulus, yaitu 72 tes dengan 0 gagal dan 0 error, saat dijalankan dengan .\scripts\uji.ps1 -Minggu 10. Tautan commit: (isi setelah push).
+![Hasil tes minggu 10](asset/minggu-10-tes1.png)
+![Hasil tes minggu 10 - gambar 2](asset/minggu-10-tes2.png)
 
 ## 4. Keputusan dan asumsi
 Keputusan batas waktu bentrok (peminjaman yang selesai tepat saat peminjaman lain mulai tidak dianggap bentrok) saya catat di docs/asumsi.md dan saya jaga lewat BatasBentrokTest. Tes ini menurut saya paling penting karena aturannya adalah keputusan saya sendiri dan tidak diperiksa tes dosen, jadi hanya tes ini yang akan gagal kalau perilakunya berubah tanpa sengaja.
